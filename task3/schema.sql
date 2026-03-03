@@ -1,0 +1,21 @@
+CREATE TABLE Student (
+    StudentID INTEGER PRIMARY KEY,
+    StudentName VARCHAR(100) NOT NULL,
+    Email VARCHAR(150) NOT NULL UNIQUE
+);
+
+CREATE TABLE Club (
+    ClubID VARCHAR(10) PRIMARY KEY,
+    ClubName VARCHAR(100) NOT NULL,
+    ClubRoom VARCHAR(50) NOT NULL,
+    ClubMentor VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Membership (
+    StudentID INTEGER NOT NULL,
+    ClubID VARCHAR(10) NOT NULL,
+    JoinDate DATE NOT NULL,
+    PRIMARY KEY (StudentID, ClubID),
+    FOREIGN KEY (StudentID) REFERENCES Student(StudentID),
+    FOREIGN KEY (ClubID) REFERENCES Club(ClubID)
+);
